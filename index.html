@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunk Meter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0fdf4;
+      margin: 0;
+      padding: 30px 16px;
+      color: #1f2937;
+    }
+
+    main {
+      max-width: 650px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px #0001;
+    }
+
+    h1 {
+      color: #059669;
+      text-align: center;
+    }
+
+    .field {
+      margin: 18px 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input, button {
+      font-size: 16px;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      border: 0;
+      background: #059669;
+      color: white;
+      cursor: pointer;
+      margin: 4px;
+      min-height: 44px;
+    }
+
+    button:hover {
+      background: #047857;
+    }
+
+    .result {
+      margin-top: 25px;
+      padding: 20px;
+      background: #ecfdf5;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    #percent {
+      font-size: 38px;
+      font-weight: bold;
+      color: #059669;
+    }
+
+    .targets, .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    #gauge {
+      width: 180px;
+      display: block;
+      margin: 15px auto;
+    }
+
+    #message {
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🎓 Bunk Meter</h1>
+    <p>Calculate your college attendance.</p>
+
+    <div class="field">
+      <label for="attended">Attended Classes</label>
+      <input id="attended" type="number" min="0" value="33">
+    </div>
+
+    <div class="field">
+      <label for="total">Total Classes</label>
+      <input id="total" type="number" min="1" value="40">
+    </div>
+
+    <div class="field">
+      <label>Target Attendance</label>
+      <div class="targets">
+        <button data-target="75">75%</button>
+        <button data-target="80">80%</button>
+        <button data-target="85">85%</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="minus">− Attended</button>
+      <button id="plus">+ Attended</button>
+      <button id="sample">Sample</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <section class="result">
+      <h2>Your Attendance</h2>
+      <svg id="gauge" viewBox="0 0 120 120"
+           role="img" aria-label="Attendance gauge">
+        <circle cx="60" cy="60" r="48"
+          fill="none" stroke="#e5e7eb" stroke-width="10"/>
+        <circle id="arc" cx="60" cy="60" r="48"
+          fill="none" stroke="#059669" stroke-width="10"
+          stroke-linecap="round" transform="rotate(-90 60 60)"
+          stroke-dasharray="301.59" stroke-dashoffset="301.59"/>
+        <text id="gaugeText" x="60" y="65"
+          text-anchor="middle" font-size="17">0%</text>
+      </svg>
+
+      <div id="percent">0%</div>
+      <p id="status">Enter your attendance</p>
+      <p id="skips">Safe skips: 0</p>
+      <p id="needed">Recovery classes: 0</p>
+      <p id="message"></p>
+      <div id="percent" aria-live="polite">0%</div>
+    </section>
+    <section class="education">
+  <h2>How Bunk Meter Works</h2>
+
+  <p>
+    Attendance Percentage =
+    (Attended Classes / Total Classes) × 100
+  </p>
+
+  <h3>Safe Bunks</h3>
+  <p>
+    Safe bunks show how many classes you can skip
+    while maintaining your target attendance.
+  </p>
+
+  <h3>Recovery Classes</h3>
+  <p>
+    Recovery classes show how many extra classes
+    you need to attend to reach your target.
+  </p>
+</section>
+
+<div id="live-result" aria-live="polite"></div>
+  </main>
+
+  <script type="module" src="./input-ui.js"></script>
+  <button type="button" data-target="75">75%</button>
+<button type="button" data-target="80">80%</button>
+<button type="button" data-target="85">85%</button>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./components.css">
+<link rel="stylesheet" href="./motion.css">
+</body>
+</html>
+

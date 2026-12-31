@@ -1,0 +1,16 @@
+
+:root {
+  --brand: #059669;
+  --safe: #059669;
+  --edge: #B45309;
+  --danger: #DC2626;
+  --max-width: 1120px;
+  --radius-card: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

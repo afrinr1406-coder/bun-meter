@@ -1,0 +1,10 @@
+{
+  "name": "bun-meter",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "verify": "node tools/verify.mjs",
+    "test": "node js/selftest.js"
+  },
+  "dependencies": {}
+}
